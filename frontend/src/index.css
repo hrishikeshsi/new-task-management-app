@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  body,
+  #root {
+    min-height: 100vh;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(6, 182, 212, 0.14), transparent 28%),
+      radial-gradient(circle at right top, rgba(15, 23, 42, 0.92), transparent 22%),
+      linear-gradient(180deg, #020617 0%, #020617 100%);
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-slate-950 shadow-lg shadow-brand-500/20 hover:bg-brand-400 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn border border-slate-800 bg-slate-900/40 text-slate-300 hover:border-slate-700 hover:bg-slate-800/70 hover:text-white;
+  }
+  .btn-danger {
+    @apply btn border border-rose-500/20 bg-rose-500/10 text-rose-300 hover:bg-rose-500/15 hover:text-rose-200;
+  }
+
+  .card {
+    @apply rounded-3xl border border-slate-800/90 bg-slate-900/80 p-5 shadow-[0_24px_80px_-40px_rgba(15,23,42,0.95)] backdrop-blur;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-slate-700/90 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-all duration-200 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium;
+  }
+  .badge-todo { @apply badge border-slate-700 bg-slate-800 text-slate-300; }
+  .badge-in-progress { @apply badge border-sky-500/30 bg-sky-500/15 text-sky-300; }
+  .badge-done { @apply badge border-emerald-500/30 bg-emerald-500/15 text-emerald-300; }
+  .badge-high { @apply badge border-rose-500/30 bg-rose-500/15 text-rose-300; }
+  .badge-medium { @apply badge border-amber-500/30 bg-amber-500/15 text-amber-300; }
+  .badge-low { @apply badge border-slate-700 bg-slate-800 text-slate-400; }
+}
